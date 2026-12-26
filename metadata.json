@@ -1,0 +1,6 @@
+{
+  "name": "MathMotion Studio",
+  "description": "AI-powered text-to-Manim mathematics animation studio for Nepal CDC Class 9–10 Compulsory and Optional Mathematics, with a direct Manim Python Code Mode.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

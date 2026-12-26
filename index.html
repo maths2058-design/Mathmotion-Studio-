@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>MathMotion Studio — Mathematics Animation Studio</title>
+    <meta
+      name="description"
+      content="AI-powered text-to-Manim mathematics animation studio for Nepal CDC Class 9–10 Compulsory and Optional Mathematics, with a direct Manim Python Code Mode."
+    />
+    <meta property="og:title" content="MathMotion Studio" />
+    <meta
+      property="og:description"
+      content="Create accurate, classroom-quality 2D and 3D Manim mathematical animations for Nepal CDC Class 9–10 from plain English or Python code."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0F172A" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="MathMotion" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased selection:bg-blue-100 selection:text-blue-900">
+    <div id="root">
+      <div
+        id="mm-boot-shell"
+        style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#f8fafc;color:#0f172a;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;"
+      >
+        <div style="width:100%;max-width:380px;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;padding:24px;box-shadow:0 1px 3px rgba(15,23,42,0.06);text-align:center;">
+          <div style="width:36px;height:36px;margin:0 auto 12px;border-radius:10px;background:#0f172a;color:#ffffff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;">
+            M
+          </div>
+          <div style="font-size:15px;font-weight:600;color:#0f172a;">
+            Loading MathMotion Studio…
+          </div>
+          <p id="mm-boot-sub" style="margin:6px 0 0;font-size:13px;color:#64748b;">
+            Preparing workspace and mathematics tools
+          </p>
+          <div id="mm-boot-recovery" style="display:none;margin-top:16px;padding-top:14px;border-top:1px solid #e2e8f0;text-align:left;">
+            <p id="mm-boot-error" style="margin:0 0 12px;font-size:12px;color:#b91c1c;line-height:1.45;"></p>
+            <button
+              id="mm-boot-reset-btn"
+              type="button"
+              style="width:100%;padding:9px 14px;border:none;border-radius:10px;background:#0f172a;color:#ffffff;font-size:13px;font-weight:600;cursor:pointer;"
+            >
+              Clear Cache &amp; Reload
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var shown = false;
+        function revealRecovery(msg) {
+          var shell = document.getElementById('mm-boot-shell');
+          if (!shell) return;
+          var recovery = document.getElementById('mm-boot-recovery');
+          var errEl = document.getElementById('mm-boot-error');
+          var subEl = document.getElementById('mm-boot-sub');
+          if (subEl) subEl.textContent = 'Startup took longer than expected or encountered an asset error.';
+          if (errEl && !shown) {
+            errEl.textContent = msg || 'A cached page version or network interruption prevented startup.';
+          }
+          if (recovery) recovery.style.display = 'block';
+          shown = true;
+        }
+
+        async function clearAndReload() {
+          try {
+            if ('serviceWorker' in navigator) {
+              var regs = await navigator.serviceWorker.getRegistrations();
+              await Promise.all(regs.map(function (r) { return r.unregister(); }));
+            }
+            if ('caches' in window) {
+              var keys = await caches.keys();
+              await Promise.all(keys.map(function (k) { return caches.delete(k); }));
+            }
+          } catch (e) {}
+          window.location.reload();
+        }
+
+        var btn = document.getElementById('mm-boot-reset-btn');
+        if (btn) {
+          btn.addEventListener('click', function () {
+            btn.disabled = true;
+            btn.textContent = 'Resetting…';
+            clearAndReload();
+          });
+        }
+
+        window.addEventListener(
+          'error',
+          function (ev) {
+            if (!document.getElementById('mm-boot-shell')) return;
+            var msg = (ev && ev.message) || '';
+            if (!msg && ev && ev.target && ev.target.src) {
+              msg = 'Failed to load script: ' + ev.target.src;
+            }
+            revealRecovery(msg);
+          },
+          true
+        );
+
+        window.addEventListener('unhandledrejection', function (ev) {
+          if (!document.getElementById('mm-boot-shell')) return;
+          var reason = ev && ev.reason;
+          var msg = (reason && (reason.message || String(reason))) || 'Startup module load failed.';
+          revealRecovery(msg);
+        });
+
+        setTimeout(function () {
+          if (document.getElementById('mm-boot-shell')) {
+            revealRecovery('The app is still starting up. If the screen stays stuck, clear the cached shell below.');
+          }
+        }, 12000);
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
